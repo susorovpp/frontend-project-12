@@ -5,7 +5,7 @@ A Slack-inspired real-time chat application built as part of the Hexlet Frontend
 [![Actions Status](https://github.com/susorovpp/frontend-project-12/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/susorovpp/frontend-project-12/actions)
 
 ## Live Demo
-[Open the application](https://hexlet-slack-shgw.onrender.com/)
+[Open the application](https://frontend-project-12-huht.onrender.com/)
 
 ## Tech Stack
 - React
