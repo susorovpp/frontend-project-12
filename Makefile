@@ -16,3 +16,10 @@ start-frontend:
 
 develop:
 	make start-backend & make start-frontend
+
+lint:
+	npm run --silent lint
+	npm run --silent format:check
+
+lint-fix:
+	npm run --silent lint:fix
