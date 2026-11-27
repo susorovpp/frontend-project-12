@@ -25,6 +25,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@tanstack/react-query-devtools": "^5.108.4",
     "@vitejs/plugin-react": "^6.1.2",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
