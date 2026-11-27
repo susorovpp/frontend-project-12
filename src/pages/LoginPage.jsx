@@ -2,9 +2,11 @@ import {useForm} from "@mantine/form";
 import {Alert, Button, Center, Container, Paper, PasswordInput, Stack, TextInput, Title} from "@mantine/core";
 import apiRoutes from "../api/routes.js";
 import {useNavigate} from "react-router-dom";
+import {useAuthStore} from "../stores/useAuthStore.js";
 
 export default function LoginPage() {
     const navigate = useNavigate();
+    const login = useAuthStore((state) => state.login)
 
     const form = useForm({
         mode: 'uncontrolled',
@@ -34,7 +36,7 @@ export default function LoginPage() {
             }
 
             const data = await response.json();
-            localStorage.setItem('user', JSON.stringify(data));
+            login(data.token)
 
             navigate('/', { replace: true });
         } catch (error) {

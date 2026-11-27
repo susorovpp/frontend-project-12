@@ -4,13 +4,16 @@ import LoginPage from "./pages/LoginPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import {MantineProvider} from "@mantine/core";
 import '@mantine/core/styles.css';
+import {PrivateRoute} from "./components/PrivateRoute.jsx";
 
 function App() {
     return (
         <MantineProvider>
             <BrowserRouter>
                 <Routes>
-                    <Route path="/" element={<HomePage />} />
+                    <Route element={<PrivateRoute />}>
+                        <Route path="/" element={<HomePage />} />
+                    </Route>
                     <Route path="/login" element={<LoginPage />} />
                     <Route path="*" element={<NotFoundPage />} />
                 </Routes>
