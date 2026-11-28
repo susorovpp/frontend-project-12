@@ -1,25 +1,30 @@
-import { useState } from "react";
-import { useChannelsQuery } from "../hooks/useChannelsQuery.js";
-import { useMessagesQuery } from "../hooks/useMessagesQuery.js";
+import { AppShell, Flex } from "@mantine/core";
+import { Header } from "../components/Header.jsx";
+import { ChannelList } from "../components/chat/ChannelList.jsx";
+import { ChatHeader } from "../components/chat/ChatHeader.jsx";
+import { MessageList } from "../components/chat/MessageList.jsx";
+import { MessageForm } from "../components/chat/MessageForm.jsx";
 
 export default function HomePage() {
-  const { data: channels } = useChannelsQuery();
-  const { data: messages } = useMessagesQuery();
-
-  console.log({ channels, messages });
-  const [count, setCount] = useState(0);
-
   return (
-    <section id="center">
-      <div>
-        <h1>Get started</h1>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-        </p>
-      </div>
-      <button type="button" className="counter" onClick={() => setCount((count) => count + 1)}>
-        Count is {count}
-      </button>
-    </section>
+    <AppShell header={{ height: 60 }} navbar={{ width: 250, breakpoint: 0 }} padding={0}>
+      <AppShell.Header>
+        <Header />
+      </AppShell.Header>
+
+      <AppShell.Navbar p="md">
+        <ChannelList />
+      </AppShell.Navbar>
+
+      <AppShell.Main>
+        <Flex direction="column" h="calc(100dvh - 60px)">
+          <ChatHeader name="general" messageCount={3} />
+
+          <MessageList />
+
+          <MessageForm />
+        </Flex>
+      </AppShell.Main>
+    </AppShell>
   );
 }

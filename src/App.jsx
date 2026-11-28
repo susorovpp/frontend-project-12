@@ -5,10 +5,9 @@ import NotFoundPage from "./pages/NotFoundPage.jsx";
 import { MantineProvider } from "@mantine/core";
 import "@mantine/core/styles.css";
 import { PrivateRoute } from "./components/PrivateRoute.jsx";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-
-const queryClient = new QueryClient();
+import { queryClient } from "./lib/queryClient.js";
 
 function App() {
   return (
