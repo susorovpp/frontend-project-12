@@ -1,29 +1,20 @@
 import { ScrollArea, Stack, Text } from "@mantine/core";
+import { useMessagesQuery } from "../../hooks/useMessagesQuery.js";
 
 export const MessageList = () => {
+  const { data: messages = [] } = useMessagesQuery();
+
   return (
     <ScrollArea flex={1} mih={0} p="md">
       <Stack gap="sm">
-        <Text>
-          <Text span fw={700}>
-            admin:{" "}
+        {messages.map((message) => (
+          <Text key={message.id}>
+            <Text span fw={700}>
+              {message.user}:{" "}
+            </Text>
+            {message.content}
           </Text>
-          Всем привет!
-        </Text>
-
-        <Text>
-          <Text span fw={700}>
-            alex:{" "}
-          </Text>
-          Привет! Как дела?
-        </Text>
-
-        <Text>
-          <Text span fw={700}>
-            admin:{" "}
-          </Text>
-          Отлично!
-        </Text>
+        ))}
       </Stack>
     </ScrollArea>
   );

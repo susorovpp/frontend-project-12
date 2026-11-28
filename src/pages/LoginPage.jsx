@@ -49,35 +49,33 @@ export default function LoginPage() {
     <Center mih="100dvh">
       <Container size={420} w="100%">
         <Paper withBorder shadow="sm" p="xl" radius="md">
-          <form onSubmit={form.onSubmit(handleSubmit)}>
-            <Stack gap="md">
-              <Title order={2} ta="center">
-                Sign in
-              </Title>
+          <Stack gap="md" component="form" onSubmit={form.onSubmit(handleSubmit)}>
+            <Title order={2} ta="center">
+              Sign in
+            </Title>
 
-              <TextInput
-                withAsterisk
-                label="Username"
-                placeholder="Username"
-                key={form.key("username")}
-                {...form.getInputProps("username")}
-              />
+            <TextInput
+              withAsterisk
+              label="Username"
+              placeholder="Username"
+              key={form.key("username")}
+              {...form.getInputProps("username")}
+            />
 
-              <PasswordInput
-                withAsterisk
-                label="Password"
-                placeholder="Password"
-                key={form.key("password")}
-                {...form.getInputProps("password")}
-              />
+            <PasswordInput
+              withAsterisk
+              label="Password"
+              placeholder="Password"
+              key={form.key("password")}
+              {...form.getInputProps("password")}
+            />
 
-              {form.errors.submitError && <Alert color="red">{form.errors.submitError}</Alert>}
+            {form.errors.submitError && <Alert color="red">{form.errors.submitError}</Alert>}
 
-              <Button type="submit" loading={form.submitting} fullWidth>
-                Login
-              </Button>
-            </Stack>
-          </form>
+            <Button type="submit" loading={form.submitting} fullWidth>
+              Login
+            </Button>
+          </Stack>
         </Paper>
       </Container>
     </Center>
