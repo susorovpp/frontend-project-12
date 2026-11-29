@@ -1,6 +1,5 @@
 import { create } from "zustand";
 
-// oxlint-disable-next-line no-unused-vars
-export const useChatStore = create((set) => ({
-  currentChannelId: null,
+export const useChatStore = create(() => ({
+  currentChannelId: "general",
 }));

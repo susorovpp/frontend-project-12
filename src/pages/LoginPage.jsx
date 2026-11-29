@@ -30,7 +30,7 @@ export default function LoginPage() {
     try {
       const data = await loginUser(formData);
 
-      login(data.token);
+      login(data.token, data.username);
 
       navigate("/", { replace: true });
     } catch (error) {

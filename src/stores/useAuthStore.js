@@ -6,10 +6,11 @@ export const useAuthStore = create(
   persist(
     (set) => ({
       token: null,
-      login: (token) => set({ token }),
+      username: null,
+      login: (token, username) => set({ token, username }),
       logout: () => {
         queryClient.clear();
-        set({ token: null });
+        set({ token: null, username: null });
       },
     }),
     {
