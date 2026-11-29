@@ -27,9 +27,7 @@ export const MessageForm = () => {
         username,
       },
       {
-        onSuccess: () => {
-          form.reset();
-        },
+        onSuccess: () => form.reset(),
       },
     );
   };

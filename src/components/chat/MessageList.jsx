@@ -1,15 +1,11 @@
 import { ScrollArea, Stack, Text } from "@mantine/core";
 import { useMessagesQuery } from "../../hooks/useMessagesQuery.js";
 import { useChatStore } from "../../stores/useChatStore.jsx";
-import { useShallow } from "zustand/react/shallow";
 
 export const MessageList = () => {
   const { data: messages = [] } = useMessagesQuery();
-  const filteredMessages = useChatStore(
-    useShallow((state) =>
-      messages.filter((message) => message.channelId === state.currentChannelId),
-    ),
-  );
+  const currentChannelId = useChatStore((state) => state.currentChannelId);
+  const filteredMessages = messages.filter((message) => message.channelId === currentChannelId);
 
   return (
     <ScrollArea flex={1} mih={0} p="md">
