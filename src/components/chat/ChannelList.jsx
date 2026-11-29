@@ -4,7 +4,7 @@ import { useChannelsQuery } from "../../hooks/useChannelsQuery.js";
 
 export const ChannelList = () => {
   const { data: channels = [] } = useChannelsQuery();
-  console.log("channels", channels);
+
   return (
     <Stack h="100%" gap="md">
       <Group justify="space-between">
