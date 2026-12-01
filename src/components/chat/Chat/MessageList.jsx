@@ -1,0 +1,16 @@
+import { ScrollArea, Stack, Text } from "@mantine/core";
+
+export const MessageList = ({ messages }) => (
+  <ScrollArea flex={1} mih={0} p="md">
+    <Stack gap="sm">
+      {messages.map((message) => (
+        <Text key={message.id}>
+          <Text span fw={700}>
+            {message.username}:{" "}
+          </Text>
+          {message.body}
+        </Text>
+      ))}
+    </Stack>
+  </ScrollArea>
+);

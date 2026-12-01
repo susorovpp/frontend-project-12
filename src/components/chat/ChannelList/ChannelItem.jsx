@@ -8,6 +8,7 @@ export const ChannelItem = ({ name, onClick }) => {
       label={`# ${name}`}
       onClick={onClick}
       variant="filled"
+      style={{ cursor: "pointer" }}
     />
   );
 };

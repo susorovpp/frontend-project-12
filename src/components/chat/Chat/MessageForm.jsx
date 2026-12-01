@@ -1,8 +1,8 @@
 import { Alert, Button, Group, Stack, TextInput } from "@mantine/core";
-import { useCreateMessageMutation } from "../../hooks/useCreateMessageMutation.js";
+import { useCreateMessageMutation } from "../../../hooks/useCreateMessageMutation.js";
 import { useForm } from "@mantine/form";
-import { useChatStore } from "../../stores/useChatStore.jsx";
-import { useAuthStore } from "../../stores/useAuthStore.js";
+import { useChatStore } from "../../../stores/useChatStore.jsx";
+import { useAuthStore } from "../../../stores/useAuthStore.js";
 
 export const MessageForm = () => {
   const { mutate: createMessage, isError, isPending } = useCreateMessageMutation();

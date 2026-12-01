@@ -1,9 +1,7 @@
-import { AppShell, Flex } from "@mantine/core";
+import { AppShell } from "@mantine/core";
 import { Header } from "../components/Header.jsx";
-import { ChannelList } from "../components/chat/ChannelList.jsx";
-import { ChatHeader } from "../components/chat/ChatHeader.jsx";
-import { MessageList } from "../components/chat/MessageList.jsx";
-import { MessageForm } from "../components/chat/MessageForm.jsx";
+import { ChannelList } from "../components/chat/ChannelList/ChannelList.jsx";
+import { Chat } from "../components/chat/Chat/Chat.jsx";
 
 export default function HomePage() {
   return (
@@ -17,13 +15,7 @@ export default function HomePage() {
       </AppShell.Navbar>
 
       <AppShell.Main>
-        <Flex direction="column" h="calc(100dvh - 60px)">
-          <ChatHeader name="general" messageCount={3} />
-
-          <MessageList />
-
-          <MessageForm />
-        </Flex>
+        <Chat />
       </AppShell.Main>
     </AppShell>
   );
