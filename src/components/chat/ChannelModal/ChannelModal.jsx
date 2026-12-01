@@ -32,7 +32,7 @@ export const ChannelModal = () => {
 
   return (
     <Modal opened onClose={closeModal} title={title}>
-      <Component channelId={modal.channelId} />
+      <Component channelId={modal.channelId} onClose={closeModal} />
     </Modal>
   );
 };
