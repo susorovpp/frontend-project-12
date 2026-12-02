@@ -7,3 +7,9 @@ export const createChannel = async (channelName) =>
     method: "POST",
     body: { name: channelName },
   });
+
+export const renameChannel = async (channel) =>
+  request(`/channels/${channel.id}`, {
+    method: "PATCH",
+    body: { name: channel.name },
+  });

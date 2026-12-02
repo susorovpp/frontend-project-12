@@ -1,5 +1,5 @@
 import { useChatStore } from "../../../stores/useChatStore.jsx";
-import { Modal } from "@mantine/core";
+import { Modal, Text } from "@mantine/core";
 import { AddChannelForm } from "./AddChannelForm.jsx";
 import { RenameChannelForm } from "./RenameChannelForm.jsx";
 import { RemoveChannelForm } from "./RemoveChannelForm.jsx";
@@ -31,7 +31,7 @@ export const ChannelModal = () => {
   const { title, component: Component } = MODAL_CONFIG[modal.type];
 
   return (
-    <Modal opened onClose={closeModal} title={title}>
+    <Modal opened onClose={closeModal} title={<Text fw={700}>{title}</Text>}>
       <Component channelId={modal.channelId} onClose={closeModal} />
     </Modal>
   );

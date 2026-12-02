@@ -2,8 +2,8 @@ import { Alert, Button, Group, TextInput } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { useCreateChannelMutation } from "../../../hooks/useCreateChannelMutation.js";
 import { useChannelsQuery } from "../../../hooks/useChannelsQuery.js";
-import { validateLength, validateUniqueChannelName } from "./validators.js";
 import { useChatStore } from "../../../stores/useChatStore.jsx";
+import { validateChannelName } from "./validators.js";
 
 export const AddChannelForm = ({ onClose }) => {
   const { mutate: createChannel, isError, isPending } = useCreateChannelMutation();
@@ -16,21 +16,7 @@ export const AddChannelForm = ({ onClose }) => {
       newChannelName: "",
     },
     validate: {
-      newChannelName: (value) => {
-        const lengthError = validateLength(3, 20)(value);
-
-        if (lengthError) {
-          return lengthError;
-        }
-
-        const hasDuplicate = validateUniqueChannelName(value, channels);
-
-        if (hasDuplicate) {
-          return "Название канала уже используется";
-        }
-
-        return null;
-      },
+      newChannelName: (value) => validateChannelName(value, channels),
     },
   });
 

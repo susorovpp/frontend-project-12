@@ -1,5 +1,5 @@
 import { ActionIcon, Group, ScrollArea, Stack, Text } from "@mantine/core";
-import { ChannelItem } from "./ChannelItem.jsx";
+import { ChannelItem } from "./ChannelItem/ChannelItem.jsx";
 import { useChannelsQuery } from "../../../hooks/useChannelsQuery.js";
 import { useChatStore } from "../../../stores/useChatStore.jsx";
 import { ChannelModal } from "../ChannelModal/ChannelModal.jsx";
@@ -29,7 +29,9 @@ export const ChannelList = () => {
           {channels.map((channel) => (
             <ChannelItem
               key={channel.id}
+              id={channel.id}
               name={channel.name}
+              isRemovable={channel.removable}
               onClick={() => setChannelId(channel.id)}
             />
           ))}
