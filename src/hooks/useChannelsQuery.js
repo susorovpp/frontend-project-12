@@ -6,5 +6,6 @@ export const useChannelsQuery = () => {
   return useQuery({
     queryKey: queryKeys.channels,
     queryFn: getChannels,
+    staleTime: Infinity,
   });
 };

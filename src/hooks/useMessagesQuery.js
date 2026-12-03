@@ -6,5 +6,6 @@ export const useMessagesQuery = () => {
   return useQuery({
     queryKey: queryKeys.messages,
     queryFn: getMessages,
+    staleTime: Infinity,
   });
 };
