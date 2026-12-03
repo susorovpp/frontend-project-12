@@ -13,3 +13,8 @@ export const renameChannel = async (channel) =>
     method: "PATCH",
     body: { name: channel.name },
   });
+
+export const removeChannel = async (channelId) =>
+  request(`/channels/${channelId}`, {
+    method: "DELETE",
+  });
