@@ -1,22 +1,25 @@
-import { AppShell } from "@mantine/core";
-import { Header } from "../components/Header.jsx";
+import { Box, Flex } from "@mantine/core";
 import { ChannelList } from "../components/chat/ChannelList/ChannelList.jsx";
 import { Chat } from "../components/chat/Chat/Chat.jsx";
 
 export default function HomePage() {
   return (
-    <AppShell header={{ height: 60 }} navbar={{ width: 250, breakpoint: 0 }} padding={0}>
-      <AppShell.Header>
-        <Header />
-      </AppShell.Header>
-
-      <AppShell.Navbar p="md">
+    <Flex h="calc(100dvh - 60px)">
+      <Box
+        component="aside"
+        w={250}
+        style={{
+          flexShrink: 0,
+          borderRight: "1px solid var(--mantine-color-default-border)",
+        }}
+        p="md"
+      >
         <ChannelList />
-      </AppShell.Navbar>
+      </Box>
 
-      <AppShell.Main>
+      <Box flex={1} miw={0}>
         <Chat />
-      </AppShell.Main>
-    </AppShell>
+      </Box>
+    </Flex>
   );
 }

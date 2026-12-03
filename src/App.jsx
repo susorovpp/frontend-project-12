@@ -8,6 +8,8 @@ import { PrivateRoute } from "./components/PrivateRoute.jsx";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { queryClient } from "./lib/queryClient.js";
+import { SignupPage } from "./pages/SignupPage.jsx";
+import { AppLayout } from "./layouts/AppLayout.jsx";
 
 function App() {
   return (
@@ -15,11 +17,14 @@ function App() {
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
           <Routes>
-            <Route element={<PrivateRoute />}>
-              <Route path="/" element={<HomePage />} />
+            <Route element={<AppLayout />}>
+              <Route element={<PrivateRoute />}>
+                <Route path="/" element={<HomePage />} />
+              </Route>
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/signup" element={<SignupPage />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Route>
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </BrowserRouter>
         <ReactQueryDevtools initialIsOpen={false} />

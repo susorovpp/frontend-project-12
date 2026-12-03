@@ -1,16 +1,18 @@
 import { useForm } from "@mantine/form";
 import {
   Alert,
+  Anchor,
   Button,
   Center,
   Container,
   Paper,
   PasswordInput,
   Stack,
+  Text,
   TextInput,
   Title,
 } from "@mantine/core";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../stores/useAuthStore.js";
 import { loginUser } from "../api/auth.js";
 
@@ -28,9 +30,9 @@ export default function LoginPage() {
 
   const handleSubmit = async (formData) => {
     try {
-      const data = await loginUser(formData);
+      const { token, username } = await loginUser(formData);
 
-      login(data.token, data.username);
+      login(token, username);
 
       navigate("/", { replace: true });
     } catch (error) {
@@ -46,26 +48,26 @@ export default function LoginPage() {
   };
 
   return (
-    <Center mih="100dvh">
+    <Center mih="calc(100dvh - 60px)">
       <Container size={420} w="100%">
         <Paper withBorder shadow="sm" p="xl" radius="md">
           <Stack gap="md" component="form" onSubmit={form.onSubmit(handleSubmit)}>
             <Title order={2} ta="center">
-              Sign in
+              Вход
             </Title>
 
             <TextInput
               withAsterisk
-              label="Username"
-              placeholder="Username"
+              label="Имя пользователя"
+              placeholder="Имя пользователя"
               key={form.key("username")}
               {...form.getInputProps("username")}
             />
 
             <PasswordInput
               withAsterisk
-              label="Password"
-              placeholder="Password"
+              label="Пароль"
+              placeholder="Пароль"
               key={form.key("password")}
               {...form.getInputProps("password")}
             />
@@ -73,8 +75,14 @@ export default function LoginPage() {
             {form.errors.submitError && <Alert color="red">{form.errors.submitError}</Alert>}
 
             <Button type="submit" loading={form.submitting} fullWidth>
-              Login
+              Вход
             </Button>
+            <Text ta="center">
+              Еще нет аккаунта?{" "}
+              <Anchor component={Link} to="/signup">
+                Зарегистрироваться
+              </Anchor>
+            </Text>
           </Stack>
         </Paper>
       </Container>

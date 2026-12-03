@@ -19,9 +19,7 @@ export const Chat = () => {
   return (
     <Flex direction="column" h="calc(100dvh - 60px)">
       <ChatHeader name={channelName} messageCount={filteredMessages.length} />
-
       <MessageList messages={filteredMessages} />
-
       <MessageForm />
     </Flex>
   );

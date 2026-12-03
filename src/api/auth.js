@@ -5,3 +5,9 @@ export const loginUser = (credentials) =>
     method: "POST",
     body: credentials,
   });
+
+export const signupUser = (credentials) =>
+  request("/signup", {
+    method: "POST",
+    body: credentials,
+  });
