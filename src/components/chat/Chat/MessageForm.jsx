@@ -3,8 +3,10 @@ import { useCreateMessageMutation } from "../../../hooks/useCreateMessageMutatio
 import { useForm } from "@mantine/form";
 import { useChatStore } from "../../../stores/useChatStore.jsx";
 import { useAuthStore } from "../../../stores/useAuthStore.js";
+import { useTranslation } from "react-i18next";
 
 export const MessageForm = () => {
+  const { t } = useTranslation();
   const { mutate: createMessage, isError, isPending } = useCreateMessageMutation();
   const channelId = useChatStore((state) => state.currentChannelId);
   const username = useAuthStore((state) => state.username);
@@ -15,7 +17,7 @@ export const MessageForm = () => {
       message: "",
     },
     validate: {
-      message: (value) => (value.trim().length === 0 ? "Сообщение не может быть пустым" : null),
+      message: (value) => (value.trim().length === 0 ? "validation.isNotEmptyMessage" : null),
     },
   });
 
@@ -35,21 +37,22 @@ export const MessageForm = () => {
   return (
     <Stack p="md" gap="md" component="form" onSubmit={form.onSubmit(handleSubmit)}>
       {isError && (
-        <Alert color="red" title="Ошибка при отправке сообщения">
-          Не удалось отправить сообщение. Попробуйте ещё раз
+        <Alert color="red" title={t("messages.alert.title")}>
+          {t("messages.alert.text")}
         </Alert>
       )}
       <Group gap="xs" wrap="nowrap" align="flex-start">
         <TextInput
+          {...form.getInputProps("message")}
           flex={1}
-          placeholder="Введите сообщение..."
-          aria-label="Новое сообщение"
+          placeholder={t("messages.newMessagePlaceholder")}
+          aria-label={t("messages.ariaLabel")}
           key={form.key("message")}
           disabled={isPending}
-          {...form.getInputProps("message")}
+          error={t(form.errors.message)}
         />
         <Button type="submit" loading={isPending}>
-          Отправить
+          {t("messages.sendButton")}
         </Button>
       </Group>
     </Stack>

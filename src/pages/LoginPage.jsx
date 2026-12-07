@@ -15,9 +15,11 @@ import {
 import { Link, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../stores/useAuthStore.js";
 import { loginUser } from "../api/auth.js";
+import { useTranslation } from "react-i18next";
 
 export default function LoginPage() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const login = useAuthStore((state) => state.login);
 
   const form = useForm({
@@ -40,9 +42,7 @@ export default function LoginPage() {
 
       form.setFieldError(
         "submitError",
-        error.status === 401
-          ? "Invalid username or password"
-          : "Something went wrong. Please try again",
+        error.status === 401 ? "login.errors.unauthorized" : "login.errors.unexpected",
       );
     }
   };
@@ -53,34 +53,34 @@ export default function LoginPage() {
         <Paper withBorder shadow="sm" p="xl" radius="md">
           <Stack gap="md" component="form" onSubmit={form.onSubmit(handleSubmit)}>
             <Title order={2} ta="center">
-              Вход
+              {t("login.title")}
             </Title>
 
             <TextInput
               withAsterisk
-              label="Имя пользователя"
-              placeholder="Имя пользователя"
+              label={t("login.username")}
+              placeholder={t("login.username")}
               key={form.key("username")}
               {...form.getInputProps("username")}
             />
 
             <PasswordInput
               withAsterisk
-              label="Пароль"
-              placeholder="Пароль"
+              label={t("login.password")}
+              placeholder={t("login.password")}
               key={form.key("password")}
               {...form.getInputProps("password")}
             />
 
-            {form.errors.submitError && <Alert color="red">{form.errors.submitError}</Alert>}
+            {form.errors.submitError && <Alert color="red">{t(form.errors.submitError)}</Alert>}
 
             <Button type="submit" loading={form.submitting} fullWidth>
-              Вход
+              {t("login.submit")}
             </Button>
             <Text ta="center">
-              Еще нет аккаунта?{" "}
+              {t("login.navigation.noAccount")}{" "}
               <Anchor component={Link} to="/signup">
-                Зарегистрироваться
+                {t("login.navigation.signup")}
               </Anchor>
             </Text>
           </Stack>

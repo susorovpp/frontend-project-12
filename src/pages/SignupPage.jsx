@@ -14,9 +14,11 @@ import { hasLength, useForm } from "@mantine/form";
 import { signupUser } from "../api/auth.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
 import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export const SignupPage = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const login = useAuthStore((state) => state.login);
 
   const form = useForm({
@@ -27,10 +29,10 @@ export const SignupPage = () => {
       passwordConfirm: "",
     },
     validate: {
-      username: hasLength({ min: 3, max: 20 }, "Значение должно иметь 3-20 символов"),
-      password: hasLength({ min: 6 }, "Пароль должен содержать не менее 6 символов"),
+      username: hasLength({ min: 3, max: 20 }, "signup.errors.usernameLength"),
+      password: hasLength({ min: 6 }, "signup.errors.passwordLength"),
       passwordConfirm: (value, values) =>
-        value !== values.password ? "Пароли не совпадают" : null,
+        value !== values.password ? "signup.errors.passwordsMustMatch" : null,
     },
   });
 
@@ -46,9 +48,7 @@ export const SignupPage = () => {
 
       form.setFieldError(
         "username",
-        error.status === 409
-          ? "Пользователь с таким именем уже существует"
-          : "Something went wrong. Please try again",
+        error.status === 409 ? "signup.errors.conflict" : "signup.errors.unexpected",
       );
     }
   };
@@ -59,42 +59,43 @@ export const SignupPage = () => {
         <Paper withBorder shadow="sm" p="xl" radius="md">
           <Stack gap="md" component="form" onSubmit={form.onSubmit(handleSubmit)}>
             <Title order={2} ta="center">
-              Регистрация
+              {t("signup.title")}
             </Title>
 
             <TextInput
-              withAsterisk
-              label="Имя пользователя"
-              placeholder="Имя пользователя"
-              key={form.key("username")}
               {...form.getInputProps("username")}
+              withAsterisk
+              label={t("signup.username")}
+              placeholder={t("signup.username")}
+              key={form.key("username")}
+              error={t(form.errors.username)}
             />
 
             <PasswordInput
-              withAsterisk
-              label="Пароль"
-              placeholder="Пароль"
-              key={form.key("password")}
               {...form.getInputProps("password")}
+              withAsterisk
+              label={t("signup.password")}
+              placeholder={t("signup.password")}
+              key={form.key("password")}
+              error={t(form.errors.password)}
             />
 
             <PasswordInput
-              withAsterisk
-              label="Подтверждение пароля"
-              placeholder="Подтверждение пароля"
-              key={form.key("passwordConfirm")}
               {...form.getInputProps("passwordConfirm")}
+              withAsterisk
+              label={t("signup.confirmPassword")}
+              placeholder={t("signup.confirmPassword")}
+              key={form.key("passwordConfirm")}
+              error={t(form.errors.passwordConfirm)}
             />
-
-            {/*{form.errors.submitError && <Alert color="red">{form.errors.submitError}</Alert>}*/}
 
             <Button type="submit" loading={form.submitting} fullWidth>
-              Зарегистрироваться
+              {t("signup.submit")}
             </Button>
             <Text ta="center">
-              Есть аккаунт?{" "}
+              {t("signup.navigation.hasAccount")}{" "}
               <Anchor component={Link} to="/login">
-                Войти
+                {t("signup.navigation.login")}
               </Anchor>
             </Text>
           </Stack>

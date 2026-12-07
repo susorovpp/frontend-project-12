@@ -3,8 +3,10 @@ import { useForm } from "@mantine/form";
 import { useChannelsQuery } from "../../../hooks/useChannelsQuery.js";
 import { validateChannelName } from "./validators.js";
 import { useRenameChannelMutation } from "../../../hooks/useRenameChannelMutation.js";
+import { useTranslation } from "react-i18next";
 
 export const RenameChannelForm = ({ channelId, onClose }) => {
+  const { t } = useTranslation();
   const { mutate: renameChannel, isError, isPending } = useRenameChannelMutation();
   const { data: channels = [] } = useChannelsQuery();
 
@@ -35,25 +37,26 @@ export const RenameChannelForm = ({ channelId, onClose }) => {
   return (
     <form onSubmit={form.onSubmit(handleSubmit)}>
       <TextInput
+        {...form.getInputProps("channelNewName")}
         withAsterisk
         data-autofocus
-        label="Новое название канала"
-        placeholder="Введите новое название канала"
+        label={t("modals.renameChannel.channelName")}
+        placeholder={t("modals.renameChannel.channelName")}
         key={form.key("channelNewName")}
         disabled={isPending}
-        {...form.getInputProps("channelNewName")}
+        error={t(form.errors.channelNewName)}
       />
       {isError && (
-        <Alert color="red" title="Не удалось переиеновать канал" mt="md">
-          Попробуйте ещё раз
+        <Alert color="red" title={t("modals.renameChannel.alert.text")} mt="md">
+          {t("modals.renameChannel.alert.text")}
         </Alert>
       )}
       <Group mt="lg" justify="flex-end">
         <Button variant="default" onClick={onClose} disabled={isPending}>
-          Отмена
+          {t("modals.renameChannel.cancelButton")}
         </Button>
         <Button type="submit" loading={isPending}>
-          Переименовать
+          {t("modals.renameChannel.submitButton")}
         </Button>
       </Group>
     </form>

@@ -1,7 +1,7 @@
 import { hasLength } from "@mantine/form";
 
 const validateLength = (value) =>
-  hasLength({ min: 3, max: 20 }, "Значение должно иметь 3-20 символов")(value);
+  hasLength({ min: 3, max: 20 }, "validation.channelNameLength")(value);
 
 const hasDuplicateChannelName = (value, channels) =>
   channels.some((channel) => channel.name.trim().toLowerCase() === value.trim().toLowerCase());
@@ -16,7 +16,7 @@ export const validateChannelName = (value, channels) => {
   const hasDuplicate = hasDuplicateChannelName(value, channels);
 
   if (hasDuplicate) {
-    return "Название канала уже используется";
+    return "validation.channelNameUnique";
   }
 
   return null;

@@ -1,12 +1,15 @@
 import { Box, Text } from "@mantine/core";
+import { useTranslation } from "react-i18next";
 
 export const ChatHeader = ({ name, messageCount }) => {
+  const { t } = useTranslation();
+
   return (
     <Box bg="var(--mantine-color-default-hover)" p="md">
       <Text fw={700}># {name}</Text>
 
       <Text size="sm" c="dimmed">
-        Сообщений: {messageCount}
+        {t("messages.header.messageCount")}: {messageCount}
       </Text>
     </Box>
   );

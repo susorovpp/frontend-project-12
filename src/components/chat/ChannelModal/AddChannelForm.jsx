@@ -4,8 +4,10 @@ import { useCreateChannelMutation } from "../../../hooks/useCreateChannelMutatio
 import { useChannelsQuery } from "../../../hooks/useChannelsQuery.js";
 import { useChatStore } from "../../../stores/useChatStore.jsx";
 import { validateChannelName } from "./validators.js";
+import { useTranslation } from "react-i18next";
 
 export const AddChannelForm = ({ onClose }) => {
+  const { t } = useTranslation();
   const { mutate: createChannel, isError, isPending } = useCreateChannelMutation();
   const { data: channels = [] } = useChannelsQuery();
   const setChannelId = useChatStore((state) => state.setChannelId);
@@ -32,25 +34,26 @@ export const AddChannelForm = ({ onClose }) => {
   return (
     <form onSubmit={form.onSubmit(handleSubmit)}>
       <TextInput
+        {...form.getInputProps("newChannelName")}
         withAsterisk
         data-autofocus
-        label="Название канала"
-        placeholder="Название канала"
+        label={t("modals.addChannel.channelName")}
+        placeholder={t("modals.addChannel.channelName")}
         key={form.key("newChannelName")}
         disabled={isPending}
-        {...form.getInputProps("newChannelName")}
+        error={t(form.errors.newChannelName)}
       />
       {isError && (
-        <Alert color="red" title="Не удалось создать канал" mt="md">
-          Попробуйте ещё раз
+        <Alert color="red" title={t("modals.addChannel.alert.title")} mt="md">
+          {t("modals.addChannel.alert.text")}
         </Alert>
       )}
       <Group mt="lg" justify="flex-end">
         <Button variant="default" onClick={onClose} disabled={isPending}>
-          Отмена
+          {t("modals.addChannel.cancelButton")}
         </Button>
         <Button type="submit" loading={isPending}>
-          Добавить
+          {t("modals.addChannel.submitButton")}
         </Button>
       </Group>
     </form>
