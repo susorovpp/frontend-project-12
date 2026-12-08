@@ -5,10 +5,11 @@ import { useChannelsQuery } from "../../../hooks/useChannelsQuery.js";
 import { useChatStore } from "../../../stores/useChatStore.jsx";
 import { validateChannelName } from "./validators.js";
 import { useTranslation } from "react-i18next";
+import { isNetworkError } from "../../../lib/notifications.js";
 
 export const AddChannelForm = ({ onClose }) => {
   const { t } = useTranslation();
-  const { mutate: createChannel, isError, isPending } = useCreateChannelMutation();
+  const { mutate: createChannel, error, isError, isPending } = useCreateChannelMutation();
   const { data: channels = [] } = useChannelsQuery();
   const setChannelId = useChatStore((state) => state.setChannelId);
 
@@ -26,6 +27,7 @@ export const AddChannelForm = ({ onClose }) => {
     createChannel(formData.newChannelName, {
       onSuccess: (channel) => {
         setChannelId(channel.id);
+
         onClose();
       },
     });
@@ -43,7 +45,7 @@ export const AddChannelForm = ({ onClose }) => {
         disabled={isPending}
         error={t(form.errors.newChannelName)}
       />
-      {isError && (
+      {isError && !isNetworkError(error) && (
         <Alert color="red" title={t("modals.addChannel.alert.title")} mt="md">
           {t("modals.addChannel.alert.text")}
         </Alert>

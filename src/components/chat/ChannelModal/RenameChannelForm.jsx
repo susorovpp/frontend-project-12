@@ -4,10 +4,11 @@ import { useChannelsQuery } from "../../../hooks/useChannelsQuery.js";
 import { validateChannelName } from "./validators.js";
 import { useRenameChannelMutation } from "../../../hooks/useRenameChannelMutation.js";
 import { useTranslation } from "react-i18next";
+import { isNetworkError } from "../../../lib/notifications.js";
 
 export const RenameChannelForm = ({ channelId, onClose }) => {
   const { t } = useTranslation();
-  const { mutate: renameChannel, isError, isPending } = useRenameChannelMutation();
+  const { mutate: renameChannel, error, isError, isPending } = useRenameChannelMutation();
   const { data: channels = [] } = useChannelsQuery();
 
   const form = useForm({
@@ -46,7 +47,7 @@ export const RenameChannelForm = ({ channelId, onClose }) => {
         disabled={isPending}
         error={t(form.errors.channelNewName)}
       />
-      {isError && (
+      {isError && !isNetworkError(error) && (
         <Alert color="red" title={t("modals.renameChannel.alert.text")} mt="md">
           {t("modals.renameChannel.alert.text")}
         </Alert>

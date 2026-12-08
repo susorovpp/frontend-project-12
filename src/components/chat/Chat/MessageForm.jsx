@@ -4,10 +4,11 @@ import { useForm } from "@mantine/form";
 import { useChatStore } from "../../../stores/useChatStore.jsx";
 import { useAuthStore } from "../../../stores/useAuthStore.js";
 import { useTranslation } from "react-i18next";
+import { isNetworkError } from "../../../lib/notifications.js";
 
 export const MessageForm = () => {
   const { t } = useTranslation();
-  const { mutate: createMessage, isError, isPending } = useCreateMessageMutation();
+  const { mutate: createMessage, error, isError, isPending } = useCreateMessageMutation();
   const channelId = useChatStore((state) => state.currentChannelId);
   const username = useAuthStore((state) => state.username);
 
@@ -36,7 +37,7 @@ export const MessageForm = () => {
 
   return (
     <Stack p="md" gap="md" component="form" onSubmit={form.onSubmit(handleSubmit)}>
-      {isError && (
+      {isError && !isNetworkError(error) && (
         <Alert color="red" title={t("messages.alert.title")}>
           {t("messages.alert.text")}
         </Alert>

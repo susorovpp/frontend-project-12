@@ -1,11 +1,12 @@
 import { Alert, Button, Group, Stack, Text } from "@mantine/core";
 import { useRemoveChannelMutation } from "../../../hooks/useRemoveChannelMutation.js";
 import { useTranslation } from "react-i18next";
+import { isNetworkError } from "../../../lib/notifications.js";
 
 export const RemoveChannelForm = ({ channelId, onClose }) => {
   const { t } = useTranslation();
 
-  const { mutate: removeChannel, isError, isPending } = useRemoveChannelMutation();
+  const { mutate: removeChannel, error, isError, isPending } = useRemoveChannelMutation();
 
   const handleClick = () => {
     removeChannel(channelId, {
@@ -25,7 +26,7 @@ export const RemoveChannelForm = ({ channelId, onClose }) => {
         </Text>
       </Stack>
 
-      {isError && (
+      {isError && !isNetworkError(error) && (
         <Alert color="red" title={t("modals.removeChannel.alert.title")}>
           {t("modals.removeChannel.alert.text")}
         </Alert>

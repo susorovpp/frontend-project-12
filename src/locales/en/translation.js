@@ -67,6 +67,23 @@ export default {
       "title": "Rename channel"
     }
   },
+  "notifications": {
+    "errors": {
+      "network": {
+        "title": "Connection error",
+        "message": "Check your internet connection"
+      },
+      "loadData": {
+        "title": "Failed to load data",
+        "message": "Please try again"
+      }
+    },
+    "success": {
+      "channelCreated": "Channel created successfully",
+      "channelRenamed": "Channel renamed successfully",
+      "channelRemoved": "Channel deleted successfully"
+    }
+  },
   "signup": {
     "confirmPassword": "Confirm password",
     "errors": {

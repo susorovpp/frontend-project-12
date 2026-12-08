@@ -15,6 +15,7 @@ import { signupUser } from "../api/auth.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { isNetworkError, showNetworkError } from "../lib/notifications.js";
 
 export const SignupPage = () => {
   const navigate = useNavigate();
@@ -44,6 +45,12 @@ export const SignupPage = () => {
 
       navigate("/", { replace: true });
     } catch (error) {
+      if (isNetworkError(error)) {
+        form.clearFieldError("username");
+        showNetworkError();
+        return;
+      }
+
       console.error(error);
 
       form.setFieldError(

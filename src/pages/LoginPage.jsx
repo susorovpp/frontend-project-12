@@ -16,6 +16,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../stores/useAuthStore.js";
 import { loginUser } from "../api/auth.js";
 import { useTranslation } from "react-i18next";
+import { isNetworkError, showNetworkError } from "../lib/notifications.js";
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -38,6 +39,12 @@ export default function LoginPage() {
 
       navigate("/", { replace: true });
     } catch (error) {
+      if (isNetworkError(error)) {
+        form.clearFieldError("submitError");
+        showNetworkError();
+        return;
+      }
+
       console.error(error);
 
       form.setFieldError(

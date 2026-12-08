@@ -12,6 +12,11 @@ export const request = async (path, { method = "GET", body } = {}) => {
       ...(body ? { "Content-Type": "application/json" } : {}),
     },
     ...(body ? { body: JSON.stringify(body) } : {}),
+  }).catch((cause) => {
+    const error = new Error("Network request failed", { cause });
+    error.code = "NETWORK_ERROR";
+
+    throw error;
   });
 
   if (!response.ok) {

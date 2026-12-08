@@ -10,13 +10,15 @@
     "lint": "oxlint .",
     "lint:fix": "oxfmt . && oxlint --fix .",
     "format": "oxfmt .",
-    "format:check": "oxfmt --check ."
+    "format:check": "oxfmt --check .",
+    "i18n:sync": "i18next-cli sync"
   },
   "dependencies": {
     "@hexlet/chat-server": "^3.0.0",
     "@mantine/core": "^9.8.2",
     "@mantine/form": "^9.8.2",
     "@mantine/hooks": "^9.8.2",
+    "@mantine/notifications": "^9.9.0",
     "@phosphor-icons/react": "^2.1.10",
     "@tanstack/react-query": "^5.108.4",
     "i18next": "^27.2.11",
