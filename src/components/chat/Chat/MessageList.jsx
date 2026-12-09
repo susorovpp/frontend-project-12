@@ -1,4 +1,5 @@
 import { ScrollArea, Stack, Text } from "@mantine/core";
+import filter from "leo-profanity";
 
 export const MessageList = ({ messages }) => (
   <ScrollArea flex={1} mih={0} p="md">
@@ -8,7 +9,7 @@ export const MessageList = ({ messages }) => (
           <Text span fw={700}>
             {message.username}:{" "}
           </Text>
-          {message.body}
+          {filter.clean(message.body)}
         </Text>
       ))}
     </Stack>

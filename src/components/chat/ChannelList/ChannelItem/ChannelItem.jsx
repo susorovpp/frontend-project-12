@@ -2,6 +2,7 @@ import { Group, NavLink } from "@mantine/core";
 import { ChannelMenu } from "./ChannelMenu.jsx";
 import { useChatStore } from "../../../../stores/useChatStore.jsx";
 import { MODAL_TYPES } from "../../constants.js";
+import filter from "leo-profanity";
 
 export const ChannelItem = ({ id, name, onClick, isRemovable }) => {
   const openModal = useChatStore((state) => state.openModal);
@@ -11,7 +12,7 @@ export const ChannelItem = ({ id, name, onClick, isRemovable }) => {
       <NavLink
         component="button"
         type="button"
-        label={`# ${name}`}
+        label={`# ${filter.clean(name)}`}
         onClick={onClick}
         variant="filled"
         flex={1}
