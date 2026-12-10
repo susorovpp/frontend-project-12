@@ -1,4 +1,4 @@
-import { ActionIcon, Button, Group, ScrollArea, Stack, Text } from "@mantine/core";
+import { ActionIcon, Group, ScrollArea, Stack, Text } from "@mantine/core";
 import { ChannelItem } from "./ChannelItem/ChannelItem.jsx";
 import { useChannelsQuery } from "../../../hooks/useChannelsQuery.js";
 import { useChatStore } from "../../../stores/useChatStore.jsx";
@@ -38,13 +38,6 @@ export const ChannelList = () => {
             />
           ))}
         </Stack>
-        <Button
-          onClick={() => {
-            throw new Error("Sentry Test Error");
-          }}
-        >
-          Test Sentry
-        </Button>
       </ScrollArea>
 
       <ChannelModal />
