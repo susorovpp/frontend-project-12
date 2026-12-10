@@ -20,7 +20,7 @@ export default {
     password: "Пароль",
     submit: "Вход",
     title: "Вход",
-    username: "Имя пользователя",
+    username: "Ваш ник",
   },
   messages: {
     alert: {
