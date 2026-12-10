@@ -71,7 +71,6 @@ export const SignupPage = () => {
 
             <TextInput
               {...form.getInputProps("username")}
-              withAsterisk
               label={t("signup.username")}
               placeholder={t("signup.username")}
               key={form.key("username")}
@@ -80,7 +79,6 @@ export const SignupPage = () => {
 
             <PasswordInput
               {...form.getInputProps("password")}
-              withAsterisk
               label={t("signup.password")}
               placeholder={t("signup.password")}
               key={form.key("password")}
@@ -89,7 +87,6 @@ export const SignupPage = () => {
 
             <PasswordInput
               {...form.getInputProps("passwordConfirm")}
-              withAsterisk
               label={t("signup.confirmPassword")}
               placeholder={t("signup.confirmPassword")}
               key={form.key("passwordConfirm")}

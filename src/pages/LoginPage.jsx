@@ -64,7 +64,6 @@ export default function LoginPage() {
             </Title>
 
             <TextInput
-              withAsterisk
               label={t("login.username")}
               placeholder={t("login.username")}
               key={form.key("username")}
@@ -72,7 +71,6 @@ export default function LoginPage() {
             />
 
             <PasswordInput
-              withAsterisk
               label={t("login.password")}
               placeholder={t("login.password")}
               key={form.key("password")}
