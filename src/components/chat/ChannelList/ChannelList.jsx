@@ -19,7 +19,8 @@ export const ChannelList = () => {
 
         <ActionIcon
           variant="subtle"
-          aria-label={t("channels.addChannelButton")}
+          aria-label="+"
+          aria-description={t("channels.addChannelButton")}
           onClick={() => openModal({ type: MODAL_TYPES.ADD_CHANNEL })}
         >
           +

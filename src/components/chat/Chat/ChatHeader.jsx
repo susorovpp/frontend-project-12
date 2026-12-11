@@ -7,7 +7,9 @@ export const ChatHeader = ({ name, messageCount }) => {
 
   return (
     <Box bg="var(--mantine-color-default-hover)" p="md">
-      <Text fw={700}># {filter.clean(name)}</Text>
+      <Text component="h1" fw={700}>
+        # {filter.clean(name)}
+      </Text>
 
       <Text size="sm" c="dimmed">
         {t("messages.header.messageCount")}: {messageCount}

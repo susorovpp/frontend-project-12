@@ -8,7 +8,12 @@ export const ChannelMenu = ({ onRename, onRemove }) => {
   return (
     <Menu shadow="md" width={200} position="bottom-start">
       <Menu.Target>
-        <ActionIcon variant="subtle" color="gray" radius="xl" aria-label="Settings">
+        <ActionIcon
+          variant="subtle"
+          color="gray"
+          radius="xl"
+          aria-label={t("channels.manageChannelButton")}
+        >
           <DotsThreeOutlineVerticalIcon />
         </ActionIcon>
       </Menu.Target>

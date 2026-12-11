@@ -39,7 +39,6 @@ export const RenameChannelForm = ({ channelId, onClose }) => {
     <form onSubmit={form.onSubmit(handleSubmit)}>
       <TextInput
         {...form.getInputProps("channelNewName")}
-        withAsterisk
         data-autofocus
         label={t("modals.renameChannel.channelName")}
         placeholder={t("modals.renameChannel.channelName")}

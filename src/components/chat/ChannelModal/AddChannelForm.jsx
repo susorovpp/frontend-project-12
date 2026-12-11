@@ -37,7 +37,6 @@ export const AddChannelForm = ({ onClose }) => {
     <form onSubmit={form.onSubmit(handleSubmit)}>
       <TextInput
         {...form.getInputProps("newChannelName")}
-        withAsterisk
         data-autofocus
         label={t("modals.addChannel.channelName")}
         placeholder={t("modals.addChannel.channelName")}

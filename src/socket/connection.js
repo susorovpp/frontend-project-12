@@ -2,17 +2,19 @@ import { queryClient } from "../lib/queryClient.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
 import { queryKeys } from "../lib/queryKeys.js";
 
-export const setupSocketConnection = (socket) => {
-  // Synchronize data that may have changed while disconnected
-  socket.on("connect", () => {
-    queryClient.invalidateQueries({
-      queryKey: queryKeys.messages,
-    });
-
-    queryClient.invalidateQueries({
-      queryKey: queryKeys.channels,
-    });
+// Synchronize data that may have changed while disconnected
+const synchronize = () => {
+  queryClient.invalidateQueries({
+    queryKey: queryKeys.messages,
   });
+
+  queryClient.invalidateQueries({
+    queryKey: queryKeys.channels,
+  });
+};
+
+export const setupSocketConnection = (socket) => {
+  socket.on("connect", synchronize);
 
   const token = useAuthStore.getState().token;
 
@@ -20,7 +22,7 @@ export const setupSocketConnection = (socket) => {
     socket.connect();
   }
 
-  useAuthStore.subscribe((state, prevState) => {
+  const unsubscribe = useAuthStore.subscribe((state, prevState) => {
     const isAuthenticated = Boolean(state.token);
     const wasAuthenticated = Boolean(prevState.token);
 
@@ -32,4 +34,10 @@ export const setupSocketConnection = (socket) => {
       socket.disconnect();
     }
   });
+
+  return () => {
+    unsubscribe();
+    socket.off("connect", synchronize);
+    socket.disconnect();
+  };
 };

@@ -15,6 +15,11 @@ export const useAuthStore = create(
     }),
     {
       name: "app-storage",
+      merge: (savedSession, currentState) => ({
+        ...currentState,
+        token: savedSession?.token ?? null,
+        username: savedSession?.username ?? null,
+      }),
     },
   ),
 );

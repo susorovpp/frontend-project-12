@@ -1,4 +1,7 @@
 import App from "./App.jsx";
+import { queryClient } from "./lib/queryClient.js";
+import { useAuthStore } from "./stores/useAuthStore.js";
+import { useChatStore } from "./stores/useChatStore.jsx";
 import { setupSocketConnection } from "./socket/connection.js";
 import { registerMessageEvents } from "./socket/messageEvents.js";
 import { registerChannelEvents } from "./socket/channelEvents.js";
@@ -8,11 +11,16 @@ import { initReactI18next } from "react-i18next";
 import filter from "leo-profanity";
 
 const defaultLanguage = "ru";
+let cleanupSocket;
 
 const init = async (socket) => {
-  registerChannelEvents(socket);
-  registerMessageEvents(socket);
-  setupSocketConnection(socket);
+  // Remove the previous auth subscription before hydrating the session.
+  cleanupSocket?.();
+  cleanupSocket = undefined;
+
+  queryClient.clear();
+  useChatStore.setState(useChatStore.getInitialState());
+  await useAuthStore.persist?.rehydrate();
 
   filter.add(filter.getDictionary("ru"));
 
@@ -25,6 +33,16 @@ const init = async (socket) => {
       escapeValue: false,
     },
   });
+
+  const unregisterChannelEvents = registerChannelEvents(socket);
+  const unregisterMessageEvents = registerMessageEvents(socket);
+  const disconnectSocket = setupSocketConnection(socket);
+
+  cleanupSocket = () => {
+    disconnectSocket();
+    unregisterMessageEvents();
+    unregisterChannelEvents();
+  };
 
   return <App />;
 };

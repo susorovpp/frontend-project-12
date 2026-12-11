@@ -9,7 +9,7 @@ export const MessageList = ({ messages }) => (
           <Text span fw={700}>
             {message.username}:{" "}
           </Text>
-          {filter.clean(message.body)}
+          <Text span>{filter.clean(message.body)}</Text>
         </Text>
       ))}
     </Stack>

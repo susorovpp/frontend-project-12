@@ -1,6 +1,7 @@
 export default {
   channels: {
     addChannelButton: "Добавить канал",
+    manageChannelButton: "Управление каналом",
     removeChannelButton: "Удалить",
     renameChannelButton: "Переименовать",
     title: "Каналы",
@@ -15,10 +16,10 @@ export default {
     },
     navigation: {
       noAccount: "Ещё нет аккаунта?",
-      signup: "Зарегистрироваться",
+      signup: "Регистрация",
     },
     password: "Пароль",
-    submit: "Вход",
+    submit: "Войти",
     title: "Вход",
     username: "Ваш ник",
   },
@@ -41,7 +42,7 @@ export default {
         title: "Не удалось создать канал",
       },
       cancelButton: "Отмена",
-      channelName: "Название канала",
+      channelName: "Имя канала",
       submitButton: "Добавить",
       title: "Добавить канал",
     },
@@ -63,7 +64,7 @@ export default {
         title: "Не удалось переименовать канал",
       },
       cancelButton: "Отмена",
-      channelName: "Новое название канала",
+      channelName: "Имя канала",
       submitButton: "Переименовать",
       title: "Переименовать канал",
     },
@@ -71,11 +72,11 @@ export default {
   signup: {
     confirmPassword: "Подтвердите пароль",
     errors: {
-      conflict: "Пользователь с таким именем уже существует",
-      passwordLength: "Пароль должен содержать не менее 6 символов",
-      passwordsMustMatch: "Пароли не совпадают",
+      conflict: "Такой пользователь уже существует",
+      passwordLength: "Не менее 6 символов",
+      passwordsMustMatch: "Пароли должны совпадать",
       unexpected: "Произошла ошибка. Пожалуйста, попробуйте еще раз",
-      usernameLength: "Значение должно иметь 3-20 символов",
+      usernameLength: "От 3 до 20 символов",
     },
     navigation: {
       hasAccount: "Есть аккаунт?",
@@ -87,7 +88,7 @@ export default {
     username: "Имя пользователя",
   },
   validation: {
-    channelNameLength: "Значение должно иметь 3-20 символов",
+    channelNameLength: "От 3 до 20 символов",
     channelNameUnique: "Название канала уже используется",
     isNotEmptyMessage: "Сообщение не может быть пустым",
   },
@@ -107,9 +108,9 @@ export default {
       },
     },
     success: {
-      channelCreated: "Канал успешно создан",
-      channelRenamed: "Канал успешно переименован",
-      channelRemoved: "Канал успешно удалён",
+      channelCreated: "Канал создан",
+      channelRenamed: "Канал переименован",
+      channelRemoved: "Канал удалён",
     },
   },
 };

@@ -1,6 +1,7 @@
 export default {
   "channels": {
     "addChannelButton": "Add channel",
+    "manageChannelButton": "Manage channel",
     "removeChannelButton": "Delete",
     "renameChannelButton": "Rename",
     "title": "Channels"
